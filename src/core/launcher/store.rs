@@ -270,6 +270,8 @@ pub struct LauncherState {
     pub tray: bool,
     /// The tray starts at login.
     pub tray_at_login: bool,
+    /// Closing the window doesn't send to the tray
+    pub quit_on_close: bool,
     /// The launcher releases it updates to: main, beta or alpha (Advanced settings).
     pub launcher_channel: Channel,
     /// The first of [`Self::dev_codes`], kept for launchers before 0.13, which know only one
@@ -419,6 +421,7 @@ impl Default for LauncherState {
             host_only: false,
             tray: true,
             tray_at_login: false,
+            quit_on_close: false,
             relay_account: None,
             pack_servers: Default::default(),
             nevr_logging: Default::default(),
