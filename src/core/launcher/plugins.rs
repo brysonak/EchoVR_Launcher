@@ -1473,8 +1473,10 @@ mod tests {
         // The player's settings change: still as installed.
         write_settings(p, &[("name".into(), "Alice".into())]).unwrap();
         assert_eq!(installed_in(root.path())[0].trust, Trust::Catalog);
-        // Its own files change: not any more.
-        std::fs::write(p.dir.join("app.txt"), "two").unwrap();
+        // Its own files change: not any more. Another size than "one": rewritten right after
+        // it was hashed, the file can keep its times on Linux (their clock ticks every few
+        // ms), and `sha256_kept` would keep the hash it has.
+        std::fs::write(p.dir.join("app.txt"), "two!").unwrap();
         assert_eq!(installed_in(root.path())[0].trust, Trust::Changed);
         assert!(!Trust::Changed.may_keep_echoxr() || cfg!(debug_assertions));
         // A launcher before 0.12.4 noted no files: the first read notes them.
