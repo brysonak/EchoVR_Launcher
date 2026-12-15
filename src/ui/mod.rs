@@ -128,7 +128,6 @@ impl eframe::App for App {
     }
 
     fn on_exit(&mut self) {
-        self.menu.closing();
         crate::core::elevation::shutdown();
         cleanup_staged_patches();
     }

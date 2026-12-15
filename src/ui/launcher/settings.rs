@@ -862,22 +862,6 @@ fn update_options(d: &mut Dashboard, kit: &mut Kit, x: f32, y: f32, w: f32) -> f
         }
     }
     y += h + dz(6.0);
-    let (flipped, h) = tip_option(
-        kit,
-        "quit-on-close",
-        &mut d.state.quit_on_close,
-        "Close fully instead of to the tray",
-        "Closing the launcher also ends its tray icon. It comes back the next time the launcher opens.",
-        x,
-        y,
-        w,
-        d.state.tray,
-        "Needs \"Check for updates when closed\"",
-    );
-    if flipped {
-        d.save();
-    }
-    y += h + dz(6.0);
     // nEVR's channel Echo VR updates to on this PC (the Quest has its own, on Play): stable
     // unless ticked. A switch is an update of Echo VR's, offered like any other.
     use crate::core::nevr_release::NevrChannel;

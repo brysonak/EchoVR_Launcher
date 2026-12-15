@@ -1536,12 +1536,6 @@ impl Dashboard {
         self.install_launcher(ctx, v, "Updating the launcher to");
     }
 
-    pub fn closing(&self) {
-        if self.state.quit_on_close && !self.demo {
-            crate::core::tray::quit();
-        }
-    }
-
     /// Installs launcher `v` (newer, or the one to go back to) and restarts into it.
     fn install_launcher(&mut self, ctx: &egui::Context, v: String, title: &str) {
         let tray = self.state.tray && !self.demo;
